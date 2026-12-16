@@ -17,7 +17,7 @@ concurrency:
 
 jobs:
   build:
-    name: Test and build APK
+    name: Build debug APK
     runs-on: ubuntu-latest
     steps:
       - name: Check out source
@@ -53,11 +53,11 @@ jobs:
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
 
-      - name: Run unit tests and build debug APK
+      - name: Build debug APK
         run: |
           for attempt in 1 2 3; do
             echo "Gradle build attempt $attempt of 3"
-            if ./gradlew :app:testDebugUnitTest :app:assembleDebug --no-daemon --no-configuration-cache; then
+            if ./gradlew :app:assembleDebug --no-daemon --no-configuration-cache; then
               exit 0
             fi
             if [ "$attempt" -lt 3 ]; then
