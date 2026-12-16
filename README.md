@@ -1,11 +1,21 @@
-<div align="center">
+# Arrow Escape
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+An offline, deterministic logic puzzle game built with Kotlin and Jetpack Compose (Material 3).
 
-  <h1>Built with AI Studio</h2>
+## Game Rules
+- Tap an arrow only when every cell along its straight or diagonal ray to the board edge is empty.
+- Walls (`Cell.Wall`) never move and block rays.
+- Stacked arrows (`layer` 2 or 3) reveal the next arrow underneath when the top arrow escapes.
+- Strict mode gives 2 or 3 hearts depending on tier; tapping a blocked arrow costs a heart.
 
-  <p>The fastest path from prompt to production with Gemini.</p>
-
-  <a href="https://aistudio.google.com/apps">Start building</a>
-
-</div>
+## Build & Run
+1. Open the project in Android Studio (or use the included Gradle wrapper).
+2. Run unit tests:
+   ```bash
+   ./gradlew :app:testDebugUnitTest
+   ```
+3. Build debug APK:
+   ```bash
+   ./gradlew :app:assembleDebug
+   ```
+4. Run on an Android device or emulator (minSdk 24, targetSdk 36).

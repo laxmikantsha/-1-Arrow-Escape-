@@ -1,0 +1,6 @@
+{
+  "name": "Arrow Escape",
+  "description": "An offline logic puzzle game where you clear a grid of directional arrows with clear paths to the board edge.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

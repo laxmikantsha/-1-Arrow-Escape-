@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+
+    <!-- Bright yellow rounded brand badge -->
+    <path
+        android:fillColor="#F8D000"
+        android:pathData="M8,0 L40,0 A8,8 0 0 1 48,8 L48,40 A8,8 0 0 1 40,48 L8,48 A8,8 0 0 1 0,40 L0,8 A8,8 0 0 1 8,0 Z" />
+
+    <!-- Dark navy Arattai speech-bubble monogram -->
+    <path
+        android:pathData="M14.5,16 L14.5,12.5 A1.5,1.5 0 0 1 16,11 L29.5,11 A1.5,1.5 0 0 1 31,12.5 L31,34.5 L26.5,32 L10.5,32 A1.5,1.5 0 0 1 9,30.5 L9,23 A1.5,1.5 0 0 1 10.5,21.5 L23.5,21.5"
+        android:strokeColor="#213159"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="3.6" />
+
+    <!-- Right vertical accent stroke -->
+    <path
+        android:pathData="M38.5,11.5 L38.5,35.5"
+        android:strokeColor="#213159"
+        android:strokeLineCap="round"
+        android:strokeWidth="3.8" />
+</vector>
