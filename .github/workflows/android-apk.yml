@@ -36,7 +36,7 @@ jobs:
           log-accepted-android-sdk-licenses: "false"
 
       - name: Install Android SDK platform
-        run: sdkmanager "platforms;android-36-ext1" "build-tools;36.0.0"
+        run: sdkmanager "platforms;android-36" "build-tools;36.0.0"
 
       - name: Create the debug signing key expected by this project
         run: |
