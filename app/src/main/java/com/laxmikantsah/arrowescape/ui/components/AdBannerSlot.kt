@@ -42,18 +42,6 @@ fun AdBannerSlot(modifier: Modifier = Modifier) {
         border = BorderStroke(1.dp, colors.tileBorder)
     ) {
         Box(contentAlignment = Alignment.Center) {
-            /*
-             * Future AdMob Integration Point:
-             * AndroidView(
-             *     factory = { context ->
-             *         AdView(context).apply {
-             *             setAdSize(AdSize.BANNER)
-             *             adUnitId = BuildConfig.ADMOB_BANNER_UNIT_ID
-             *             loadAd(AdRequest.Builder().build())
-             *         }
-             *     }
-             * )
-             */
             Text(
                 text = stringResource(R.string.ad_placeholder_label),
                 style = MaterialTheme.typography.bodySmall,

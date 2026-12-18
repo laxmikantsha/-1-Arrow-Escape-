@@ -92,6 +92,10 @@ class ApiGuardVerificationTest {
             "android.permission.INTERNET" in manifest
         )
         assertFalse(
+            "Manifest must not declare ACCESS_NETWORK_STATE permission",
+            "android.permission.ACCESS_NETWORK_STATE" in manifest
+        )
+        assertFalse(
             "Manifest must not declare storage permissions",
             "EXTERNAL_STORAGE" in manifest || "READ_MEDIA_" in manifest
         )

@@ -17,7 +17,7 @@
 | Application ID | `com.laxmikantsah.arrowescape` |
 | Minimum Android version | Android 11 (API 30) |
 | Target SDK | 36 |
-| Version | 1.0 (versionCode 1) |
+| Version | 1.0 (versionCode 2) |
 
 ## Download and install
 
@@ -30,6 +30,8 @@
 
 For tagged versions, check the repository's [Releases](../../releases) page for the APK attached to the release.
 
+> **Important (Launcher Icon Cache):** Android home screen launchers cache app icons by package name. If you previously installed an earlier build, **uninstall the old app completely before installing the new APK** (`adb uninstall com.laxmikantsah.arrowescape`) so the updated launcher icon appears.
+>
 > The automated workflow produces a debug-signed APK for testing and direct installation. It is not a Play Store production-signed release. Android may ask you to allow installation from your browser or file manager.
 
 ## Build locally

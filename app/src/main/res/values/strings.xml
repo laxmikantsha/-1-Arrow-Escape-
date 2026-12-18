@@ -139,7 +139,9 @@
     <string name="action_reset">Reset</string>
     <string name="action_cancel">Cancel</string>
     <string name="settings_about_title">About Arrow Escape</string>
-    <string name="settings_about_desc">Version 1.0 · Deterministic offline logic puzzle</string>
+    <string name="settings_about_desc">Version 1.0 (Build 2) · Tap for details</string>
+    <string name="settings_about_dialog_body">Version 1.0 (Build 2)\nDeterministic offline grid logic puzzle. Tap clear arrows to escape the board without hitting blocked paths.</string>
+    <string name="action_close">Close</string>
     <string name="settings_privacy_title">Privacy</string>
     <string name="settings_privacy_desc">Completely offline. No data leaves your device.</string>
 

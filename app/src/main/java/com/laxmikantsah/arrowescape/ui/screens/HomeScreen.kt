@@ -1,10 +1,9 @@
 package com.laxmikantsah.arrowescape.ui.screens
 
 import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -44,22 +43,14 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.windowsizeclass.WindowWidthSizeClass
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.geometry.CornerRadius
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.Size
-import androidx.compose.ui.graphics.Path
-import androidx.compose.ui.graphics.StrokeCap
-import androidx.compose.ui.graphics.StrokeJoin
-import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.example.R
@@ -629,55 +620,15 @@ private fun formatPlayTime(totalMs: Long): String {
 }
 
 /**
- * Vector logo drawn purely with Compose Path (rounded tile + escaping diagonal arrow).
+ * App brand logo matching the launcher icon artwork.
  */
 @Composable
 private fun ArrowEscapeLogo(modifier: Modifier = Modifier) {
-    val colors = ArrowEscapeTheme.colors
     val logoCd = stringResource(R.string.cd_app_logo)
-    val arrowPath = remember { Path() }
-
-    Canvas(
-        modifier = modifier.semantics { contentDescription = logoCd }
-    ) {
-        val w = size.width
-        val h = size.height
-        val corner = w * 0.22f
-
-        drawRoundRect(
-            color = colors.surface,
-            topLeft = Offset.Zero,
-            size = Size(w, h),
-            cornerRadius = CornerRadius(corner, corner)
-        )
-        drawRoundRect(
-            color = colors.tileOutline,
-            topLeft = Offset.Zero,
-            size = Size(w, h),
-            cornerRadius = CornerRadius(corner, corner),
-            style = Stroke(width = 2.dp.toPx())
-        )
-
-        val strokePx = 3.2.dp.toPx()
-        drawLine(
-            color = colors.accent,
-            start = Offset(w * 0.24f, h * 0.76f),
-            end = Offset(w * 0.70f, h * 0.30f),
-            strokeWidth = strokePx,
-            cap = StrokeCap.Round
-        )
-
-        arrowPath.reset()
-        arrowPath.moveTo(w * 0.76f, h * 0.24f)
-        arrowPath.lineTo(w * 0.44f, h * 0.27f)
-        arrowPath.lineTo(w * 0.73f, h * 0.56f)
-        arrowPath.close()
-
-        drawPath(path = arrowPath, color = colors.accent)
-        drawPath(
-            path = arrowPath,
-            color = colors.accent,
-            style = Stroke(width = 1.5.dp.toPx(), join = StrokeJoin.Round)
-        )
-    }
+    Image(
+        painter = painterResource(id = R.drawable.ic_launcher_art),
+        contentDescription = logoCd,
+        contentScale = ContentScale.Fit,
+        modifier = modifier.clip(RoundedCornerShape(14.dp))
+    )
 }

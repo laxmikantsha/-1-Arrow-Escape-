@@ -8,6 +8,7 @@ import androidx.core.net.toUri
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -96,6 +97,7 @@ fun SettingsScreen(
     val context = LocalContext.current
     val noAppToast = stringResource(R.string.social_no_app)
     var showResetDialog by remember { mutableStateOf(false) }
+    var showAboutDialog by remember { mutableStateOf(false) }
 
     BackHandler { onBack() }
 
@@ -257,16 +259,40 @@ fun SettingsScreen(
                         }
                     }
 
-                    Column(modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp)) {
-                        Text(
-                            text = stringResource(R.string.settings_about_title),
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = colors.textPrimary
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .heightIn(min = 56.dp)
+                            .clickable { showAboutDialog = true }
+                            .padding(horizontal = 16.dp, vertical = 12.dp)
+                            .testTag("settings_about_row"),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(12.dp)
+                    ) {
+                        Image(
+                            painter = painterResource(id = R.drawable.ic_launcher_art),
+                            contentDescription = stringResource(R.string.cd_app_logo),
+                            contentScale = ContentScale.Fit,
+                            modifier = Modifier
+                                .size(40.dp)
+                                .clip(RoundedCornerShape(10.dp))
                         )
-                        Text(
-                            text = stringResource(R.string.settings_about_desc),
-                            style = MaterialTheme.typography.bodySmall,
-                            color = colors.textSecondary
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(
+                                text = stringResource(R.string.settings_about_title),
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = colors.textPrimary
+                            )
+                            Text(
+                                text = stringResource(R.string.settings_about_desc),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = colors.textSecondary
+                            )
+                        }
+                        Icon(
+                            imageVector = Icons.Filled.ChevronRight,
+                            contentDescription = null,
+                            tint = colors.textSecondary
                         )
                     }
 
@@ -361,6 +387,40 @@ fun SettingsScreen(
             dismissButton = {
                 TextButton(onClick = { showResetDialog = false }) {
                     Text(stringResource(R.string.action_cancel), color = colors.textSecondary)
+                }
+            }
+        )
+    }
+
+    if (showAboutDialog) {
+        AlertDialog(
+            onDismissRequest = { showAboutDialog = false },
+            containerColor = colors.surface,
+            icon = {
+                Image(
+                    painter = painterResource(id = R.drawable.ic_launcher_art),
+                    contentDescription = stringResource(R.string.cd_app_logo),
+                    contentScale = ContentScale.Fit,
+                    modifier = Modifier
+                        .size(64.dp)
+                        .clip(RoundedCornerShape(14.dp))
+                )
+            },
+            title = {
+                Text(
+                    text = stringResource(R.string.settings_about_title),
+                    color = colors.textPrimary
+                )
+            },
+            text = {
+                Text(
+                    text = stringResource(R.string.settings_about_dialog_body),
+                    color = colors.textSecondary
+                )
+            },
+            confirmButton = {
+                TextButton(onClick = { showAboutDialog = false }) {
+                    Text(stringResource(R.string.action_close), color = colors.accent)
                 }
             }
         )

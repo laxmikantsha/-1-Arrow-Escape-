@@ -11,7 +11,7 @@
 | Kotlin | **2.4.21** | Stable Kotlin 2.x compiler targeting **JVM 17**. |
 | Gradle | **9.3.1** | Latest stable Gradle wrapper configured with `gradle/libs.versions.toml`. |
 | Compose BOM | **2024.09.00** | Stable Material 3 + WindowSizeClass artifacts with zero alpha/beta dependencies. |
-| `applicationId` | `com.laxmikantsah.arrowescape` | `versionCode = 1`, `versionName = "1.0"`. |
+| `applicationId` | `com.laxmikantsah.arrowescape` | `versionCode = 2`, `versionName = "1.0"`. |
 
 ---
 
@@ -32,7 +32,7 @@
 - **Large Screens & Foldables**: No `screenOrientation` or `resizeableActivity="false"` locks. `HomeScreen`, `LevelSelectScreen`, and `GameScreen` adapt across `Compact`, `Medium`, and `Expanded` via `WindowSizeClass` and `BoxWithConstraints`.
 - **Storage & Permissions**: Only `android.permission.VIBRATE` is declared. All player progress and settings persist in app-private storage via **Jetpack DataStore Preferences** (`ProgressRepository`, `SettingsRepository`) with automatic `SharedPreferencesMigration`.
 - **16 KB Page Size**: Pure Kotlin/AndroidX/Compose codebase with zero `.so` native libraries.
-- **Vector-Only Assets & SplashScreen**: All drawables (`ic_launcher_foreground.xml`, `ic_launcher_monochrome.xml`, `ic_launcher_background.xml`, `ic_arattai_logo.xml`) are pure XML `<vector>` resources with Android 13+ `<monochrome>` adaptive icon support and `Theme.SplashScreen`.
+- **Launcher Icons & SplashScreen**: Legacy raster launcher icons (`mipmap-mdpi` through `mipmap-xxxhdpi` for `ic_launcher.png` and `ic_launcher_round.png`, derived from `store/icon-1024.png`) ensure full-tile artwork across launchers, while in-app branding and `Theme.SplashScreen` (`ic_splash_icon.xml`) share the matching `ic_launcher_art.png` artwork.
 
 ---
 
