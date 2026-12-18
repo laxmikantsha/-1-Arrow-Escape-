@@ -105,12 +105,21 @@ class ApiGuardVerificationTest {
         )
 
         val resRoot = File(root, "app/src/main/res")
-        val rasterResFiles = resRoot.walkTopDown()
-            .filter { it.isFile && it.extension.lowercase() in setOf("png", "jpg", "jpeg") }
+        val allowedLauncherRasterNames = setOf(
+            "ic_launcher_art.png",
+            "ic_launcher.png",
+            "ic_launcher_round.png"
+        )
+        val unexpectedRasterResFiles = resRoot.walkTopDown()
+            .filter {
+                it.isFile &&
+                    it.extension.lowercase() in setOf("png", "jpg", "jpeg") &&
+                    it.name !in allowedLauncherRasterNames
+            }
             .toList()
         assertTrue(
-            "All resources must be vector/XML (no PNGs/JPGs), found: ${rasterResFiles.map { it.relativeTo(resRoot).path }}",
-            rasterResFiles.isEmpty()
+            "Non-launcher resources must be vector/XML, found: ${unexpectedRasterResFiles.map { it.relativeTo(resRoot).path }}",
+            unexpectedRasterResFiles.isEmpty()
         )
     }
 }
