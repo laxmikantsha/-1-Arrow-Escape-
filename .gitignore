@@ -18,5 +18,3 @@ local.properties
 debug.keystore
 .android-preview/
 my-upload-key.jks
-/app-release.apk
-/app-release.aab
