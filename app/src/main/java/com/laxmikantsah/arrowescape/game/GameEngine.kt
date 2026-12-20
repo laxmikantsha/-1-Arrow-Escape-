@@ -289,6 +289,14 @@ class GameEngine(
     }
 
     /**
+     * Grants extra hint(s) (e.g. from a completed rewarded video ad).
+     */
+    fun grantExtraHint(amount: Int = 1) {
+        if (amount <= 0) return
+        state = state.copy(hintsRemaining = state.hintsRemaining + amount)
+    }
+
+    /**
      * Clears the active hint highlight after its 2-second display window expires.
      */
     fun clearHintHighlight() {

@@ -87,12 +87,12 @@ class ApiGuardVerificationTest {
             "Manifest must declare VIBRATE permission",
             "android.permission.VIBRATE" in manifest
         )
-        assertFalse(
-            "Manifest must not declare INTERNET permission",
+        assertTrue(
+            "Manifest must declare INTERNET permission for AdMob banner ads",
             "android.permission.INTERNET" in manifest
         )
-        assertFalse(
-            "Manifest must not declare ACCESS_NETWORK_STATE permission",
+        assertTrue(
+            "Manifest must declare ACCESS_NETWORK_STATE permission for AdMob banner ads",
             "android.permission.ACCESS_NETWORK_STATE" in manifest
         )
         assertFalse(

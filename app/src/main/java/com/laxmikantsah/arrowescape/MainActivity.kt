@@ -11,6 +11,7 @@ import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.lifecycle.ViewModelProvider
 import com.laxmikantsah.arrowescape.navigation.AppNav
 import com.laxmikantsah.arrowescape.navigation.ArrowEscapeViewModel
+import com.laxmikantsah.arrowescape.util.AdMobManager
 
 /**
  * Single Activity hosting Arrow Escape edge-to-edge Jetpack Compose UI,
@@ -26,6 +27,8 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         val splashScreen = installSplashScreen()
         super.onCreate(savedInstanceState)
+
+        AdMobManager.initialize(applicationContext)
 
         splashScreen.setKeepOnScreenCondition { !viewModel.isReady.value }
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {

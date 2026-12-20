@@ -26,6 +26,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -37,13 +38,21 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.windowsizeclass.WindowWidthSizeClass
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.example.R
+import com.laxmikantsah.arrowescape.util.AdMobManager
+import com.laxmikantsah.arrowescape.util.findActivity
 import com.laxmikantsah.arrowescape.game.DifficultyTier
 import com.laxmikantsah.arrowescape.game.GameMode
 import com.laxmikantsah.arrowescape.game.GamePhase
@@ -85,11 +94,15 @@ fun GameScreen(
     onBack: () -> Unit,
     onDismissExitConfirm: () -> Unit,
     onConfirmExit: () -> Unit,
+    onDismissRewardedHintOffer: () -> Unit,
+    onGrantRewardedHint: () -> Unit,
     onHome: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     val colors = ArrowEscapeTheme.colors
     val gameState = uiState.gameState
+    val screenContext = LocalContext.current
+    var isLoadingRewardedHint by remember { mutableStateOf(false) }
     val campaignMode = gameState.config.mode as? GameMode.Campaign
     val canUnlockNext = campaignMode != null && campaignMode.levelNumber < DifficultyTier.TOTAL_CAMPAIGN_LEVELS
 
@@ -293,6 +306,10 @@ fun GameScreen(
         // Win Overlay
         val phase = gameState.phase
         if (phase is GamePhase.Won) {
+            val context = LocalContext.current
+            LaunchedEffect(phase) {
+                AdMobManager.preloadInterstitial(context)
+            }
             val winTitle = when (gameState.config.mode) {
                 is GameMode.Daily -> stringResource(R.string.win_daily_title)
                 is GameMode.Endless -> stringResource(R.string.win_endless_title)
@@ -306,10 +323,21 @@ fun GameScreen(
                 else -> stringResource(R.string.action_next_level)
             }
             val onPrimary = when (gameState.config.mode) {
-                is GameMode.Endless -> onNextEndless
-                is GameMode.Challenging -> onNextChallenging
+                is GameMode.Endless -> {
+                    { AdMobManager.maybeShowInterstitialAfterWin(context.findActivity(), onNextEndless) }
+                }
+                is GameMode.Challenging -> {
+                    { AdMobManager.maybeShowInterstitialAfterWin(context.findActivity(), onNextChallenging) }
+                }
                 is GameMode.Daily -> onHome
-                else -> onNextLevel
+                else -> {
+                    { AdMobManager.maybeShowInterstitialAfterWin(context.findActivity(), onNextLevel) }
+                }
+            }
+            val onReplayAction: (() -> Unit)? = if (gameState.config.mode is GameMode.Daily) {
+                null
+            } else {
+                { AdMobManager.maybeShowInterstitialAfterWin(context.findActivity(), onRestart) }
             }
             WinDialog(
                 title = winTitle,
@@ -328,7 +356,7 @@ fun GameScreen(
                         onRequestUnlockNext(campaignMode.levelNumber)
                     }
                 },
-                onReplay = if (gameState.config.mode is GameMode.Daily) null else onRestart,
+                onReplay = onReplayAction,
                 onLevelSelect = onLevelSelect
             )
         }
@@ -431,6 +459,86 @@ fun GameScreen(
                 nextLevelNumber = pendingUnlockSourceLevel + 1,
                 onConfirm = { onConfirmUnlockNext(pendingUnlockSourceLevel) },
                 onDismiss = onDismissUnlockConfirm
+            )
+        }
+
+        if (uiState.showRewardedHintOffer) {
+            AlertDialog(
+                onDismissRequest = {
+                    if (!isLoadingRewardedHint) {
+                        onDismissRewardedHintOffer()
+                    }
+                },
+                containerColor = colors.surface,
+                title = {
+                    Text(
+                        text = stringResource(R.string.rewarded_hint_offer_title),
+                        color = colors.textPrimary
+                    )
+                },
+                text = {
+                    if (isLoadingRewardedHint) {
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(12.dp)
+                        ) {
+                            CircularProgressIndicator(
+                                color = colors.accent,
+                                modifier = Modifier
+                                    .width(20.dp)
+                                    .height(20.dp),
+                                strokeWidth = 2.dp
+                            )
+                            Text(
+                                text = stringResource(R.string.rewarded_hint_loading),
+                                color = colors.textSecondary
+                            )
+                        }
+                    } else {
+                        Text(
+                            text = stringResource(R.string.rewarded_hint_offer_message),
+                            color = colors.textSecondary
+                        )
+                    }
+                },
+                confirmButton = {
+                    Button(
+                        onClick = {
+                            if (!isLoadingRewardedHint) {
+                                isLoadingRewardedHint = true
+                                AdMobManager.loadAndShowRewardedHint(
+                                    activity = screenContext.findActivity(),
+                                    onRewardEarned = onGrantRewardedHint,
+                                    onFinished = {
+                                        isLoadingRewardedHint = false
+                                        onDismissRewardedHintOffer()
+                                    }
+                                )
+                            }
+                        },
+                        enabled = !isLoadingRewardedHint,
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = colors.accent,
+                            contentColor = colors.accentOn
+                        ),
+                        modifier = Modifier.testTag("rewarded_hint_watch_button")
+                    ) {
+                        Text(stringResource(R.string.action_watch_ad_hint))
+                    }
+                },
+                dismissButton = {
+                    TextButton(
+                        onClick = {
+                            if (!isLoadingRewardedHint) {
+                                onDismissRewardedHintOffer()
+                            }
+                        },
+                        enabled = !isLoadingRewardedHint,
+                        modifier = Modifier.testTag("rewarded_hint_cancel_button")
+                    ) {
+                        Text(stringResource(R.string.action_cancel), color = colors.textSecondary)
+                    }
+                }
             )
         }
     }

@@ -137,6 +137,8 @@ fun AppNav(
                         onBack = { viewModel.onGameBackRequested() },
                         onDismissExitConfirm = { viewModel.dismissExitConfirm() },
                         onConfirmExit = { viewModel.confirmLeaveGame() },
+                        onDismissRewardedHintOffer = { viewModel.dismissRewardedHintOffer() },
+                        onGrantRewardedHint = { viewModel.grantRewardedHint() },
                         onHome = { viewModel.navigateToHome() }
                     )
                 } else {

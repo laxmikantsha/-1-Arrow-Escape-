@@ -24,6 +24,7 @@ import com.laxmikantsah.arrowescape.game.LevelGenerator
 import com.laxmikantsah.arrowescape.game.Position
 import com.laxmikantsah.arrowescape.game.TapOutcome
 import com.laxmikantsah.arrowescape.ui.components.FlyingArrow
+import com.laxmikantsah.arrowescape.util.AdMobManager
 import com.laxmikantsah.arrowescape.util.Haptics
 import com.laxmikantsah.arrowescape.util.SoundPlayer
 import kotlinx.coroutines.Job
@@ -67,6 +68,7 @@ data class GameUiState(
     val shakeCell: Pair<Position, Int>? = null,
     val bestTimeSeconds: Int? = null,
     val showExitConfirm: Boolean = false,
+    val showRewardedHintOffer: Boolean = false,
     val autoRestartSeconds: Int? = null
 )
 
@@ -450,7 +452,11 @@ class ArrowEscapeViewModel(
                 }
             }
             is EngineEvent.NoHintsLeft -> {
-                _notices.tryEmit(UiNotice.NoHintsLeft)
+                if (activeEngine.state.phase is GamePhase.Playing && AdMobManager.canOfferRewardedHint()) {
+                    _gameUiState.value = _gameUiState.value?.copy(showRewardedHintOffer = true)
+                } else {
+                    _notices.tryEmit(UiNotice.NoHintsLeft)
+                }
             }
             is EngineEvent.DeadlockDetected -> {
                 stopTimer()
@@ -459,6 +465,19 @@ class ArrowEscapeViewModel(
             }
             else -> Unit
         }
+    }
+
+    fun dismissRewardedHintOffer() {
+        _gameUiState.value = _gameUiState.value?.copy(showRewardedHintOffer = false)
+    }
+
+    fun grantRewardedHint() {
+        val activeEngine = engine ?: return
+        activeEngine.grantExtraHint(1)
+        _gameUiState.value = _gameUiState.value?.copy(
+            gameState = activeEngine.state,
+            showRewardedHintOffer = false
+        )
     }
 
     fun onRestartLevel() {
@@ -672,6 +691,9 @@ class ArrowEscapeViewModel(
                 }
             }
             is GameMode.MiniDemo -> Unit
+        }
+        if (state.config.mode !is GameMode.MiniDemo) {
+            AdMobManager.onLevelCompleted()
         }
     }
 
